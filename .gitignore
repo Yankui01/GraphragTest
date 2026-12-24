@@ -1,0 +1,22 @@
+# Binaries and local database
+one-api.exe
+one-api.db
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Logs
+logs/
+*.log
+
+# Generated GraphRAG artifacts and caches
+ragtest/cache/
+ragtest/inputs/
+ragtest/output/

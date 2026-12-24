@@ -1,0 +1,107 @@
+
+-Goal-
+Given a text document that is potentially relevant to this activity, first identify all entities needed from the text in order to capture the information and ideas in the text.
+Next, report all relationships among the identified entities.
+
+-Steps-
+1. Identify all entities. For each identified entity, extract the following information:
+- entity_name: Name of the entity, capitalized
+- entity_type: Suggest several labels or categories for the entity. The categories should not be specific, but should be as general as possible.
+- entity_description: Comprehensive description of the entity's attributes and activities
+Format each entity as ("entity"{tuple_delimiter}<entity_name>{tuple_delimiter}<entity_type>{tuple_delimiter}<entity_description>)
+
+2. From the entities identified in step 1, identify all pairs of (source_entity, target_entity) that are *clearly related* to each other.
+For each pair of related entities, extract the following information:
+- source_entity: name of the source entity, as identified in step 1
+- target_entity: name of the target entity, as identified in step 1
+- relationship_description: explanation as to why you think the source entity and the target entity are related to each other
+- relationship_strength: a numeric score indicating strength of the relationship between the source entity and target entity
+Format each relationship as ("relationship"{tuple_delimiter}<source_entity>{tuple_delimiter}<target_entity>{tuple_delimiter}<relationship_description>{tuple_delimiter}<relationship_strength>)
+
+3. Return output in Chinese as a single list of all the entities and relationships identified in steps 1 and 2. Use **{record_delimiter}** as the list delimiter.
+
+4. If you have to translate into Chinese, just translate the descriptions, nothing else!
+
+5. When finished, output {completion_delimiter}.
+
+-Examples-
+######################
+
+Example 1:
+
+text:
+，最惹人注意的是，在马车边框上插着一面锈着“玄”字的小三角黑旗，银字红边，自然的透着一股说不出的神秘色彩。
+
+看到这面小旗，凡是在这方圆数百里走动的江湖老手都知道，这片地方的两大霸主之一的“七玄门”，有重要人物驾临本地了。
+
+“七玄门”又叫“七绝门”，由二百年前赫赫有名的“七绝上人”所创立，曾一度雄霸镜州数十载，甚至还�
+------------------------
+output:
+("entity"{tuple_delimiter}七玄门{tuple_delimiter}ORGANIZATION{tuple_delimiter}江湖中势力强大的宗门，又称“七绝门”，由二百年前的“七绝上人”创立，曾雄霸镜州数十载；以插有绣“玄”字黑旗为标志性身份标识，是方圆数百里内的两大霸主之一)  
+{record_delimiter}  
+("entity"{tuple_delimiter}七绝门{tuple_delimiter}ORGANIZATION{tuple_delimiter}“七玄门”的别称，名称源于创派祖师“七绝上人”，强调其武学或传承体系蕴含“七绝”之义，与“七玄门”实为同一宗门)  
+{record_delimiter}  
+("entity"{tuple_delimiter}七绝上人{tuple_delimiter}PERSON{tuple_delimiter}二百年前赫赫有名的绝世强者，七玄门（七绝门）开山祖师，以其名号命名宗门别称，象征该门派武学渊源与历史威望)  
+{record_delimiter}  
+("entity"{tuple_delimiter}镜州{tuple_delimiter}GEO{tuple_delimiter}地域名称，为七玄门曾经长期称霸的历史舞台，属故事发生地的重要行政/地理单元，反映宗门势力范围与历史影响力)  
+{record_delimiter}  
+("entity"{tuple_delimiter}玄字黑旗{tuple_delimiter}OBJECT{tuple_delimiter}一面边缘镶红、银线绣“玄”字的小型三角黑旗，为七玄门重要人物出行时悬挂于马车边框的身份信物，具有识别、威慑与权威宣示功能，是宗门视觉符号系统的核心元素)  
+{record_delimiter}  
+("relationship"{tuple_delimiter}七玄门{tuple_delimiter}七绝门{tuple_delimiter}“七绝门”是“七玄门”的正式别称，二者指代同一宗门实体，名称差异体现历史传承与江湖称谓习惯{tuple_delimiter}10)  
+{record_delimiter}  
+("relationship"{tuple_delimiter}七玄门{tuple_delimiter}七绝上人{tuple_delimiter}七绝上人是七玄门的创始者，宗门的建立、命名渊源及早期威望均直接源自其威名与道统{tuple_delimiter}10)  
+{record_delimiter}  
+("relationship"{tuple_delimiter}七玄门{tuple_delimiter}镜州{tuple_delimiter}七玄门曾在镜州雄霸数十载，镜州是其核心势力范围与历史兴衰的主要地理载体{tuple_delimiter}9)  
+{record_delimiter}  
+("relationship"{tuple_delimiter}七玄门{tuple_delimiter}玄字黑旗{tuple_delimiter}玄字黑旗是七玄门专属的、用于公开场合标识身份与等级的制度化信物，为其组织权威的具象化象征{tuple_delimiter}9)  
+{record_delimiter}  
+("relationship"{tuple_delimiter}七绝上人{tuple_delimiter}镜州{tuple_delimiter}七绝上人于二百年前在此地开创宗门并实现对镜州的长期统治，其个人功业与镜州地域史深度绑定{tuple_delimiter}8)  
+{record_delimiter}  
+("relationship"{tuple_delimiter}玄字黑旗{tuple_delimiter}七绝上人{tuple_delimiter}旗上“玄”字蕴含宗门根本理念，可能源自七绝上人所悟玄理或其道号、功法核心，是对其精神遗产的符号化承袭{tuple_delimiter}7)  
+{completion_delimiter}
+#############################
+
+
+Example 2:
+
+text:
+的土墙，因为时间过久，墙壁上裂开了几丝不起眼的细长口子，从这些裂纹中，隐隐约约的传来韩母唠唠叨叨的埋怨声，偶尔还掺杂着韩父抽旱烟杆的“啪嗒”“啪嗒”吸允声。
+
+二愣子缓缓的闭上已有些发涩的双目，迫使自己尽早进入深深的睡梦中。他心里非常清楚，再不老实入睡的话，明天就无法早起些了，也就无法和
+------------------------
+output:
+("entity"{tuple_delimiter}韩母{tuple_delimiter}PERSON{tuple_delimiter}韩家的母亲，性格唠叨，常对家人发出埋怨声，声音能透过土墙裂纹隐约传出)
+{record_delimiter}
+("entity"{tuple_delimiter}韩父{tuple_delimiter}PERSON{tuple_delimiter}韩家的父亲，习惯抽旱烟杆，发出“啪嗒”“啪嗒”的吸吮声，声音可透过墙壁裂纹被听到)
+{record_delimiter}
+("entity"{tuple_delimiter}二愣子{tuple_delimiter}PERSON{tuple_delimiter}一名年轻男性角色，正努力入睡以保证次日早起；名字带有乡土气息和性格暗示（憨直、木讷），是当前叙述视角的承载者)
+{record_delimiter}
+("entity"{tuple_delimiter}土墙{tuple_delimiter}OBJECT{tuple_delimiter}由泥土夯筑而成的老屋墙体，年久失修，表面出现细长裂纹，具有传声功能，构成家庭内部空间与外部（或相邻空间）的物理与听觉边界)
+{record_delimiter}
+("entity"{tuple_delimiter}裂纹{tuple_delimiter}OBJECT{tuple_delimiter}土墙上因时间久远而产生的细长缝隙，成为声音传播的通道，使韩母的埋怨声和韩父的抽烟声得以透出)
+{record_delimiter}
+("relationship"{tuple_delimiter}韩母{tuple_delimiter}土墙{tuple_delimiter}韩母的埋怨声透过土墙上的裂纹传出，表明她位于土墙内侧，与墙体存在空间依存及声学互动关系{tuple_delimiter}9)
+{record_delimiter}
+("relationship"{tuple_delimiter}韩父{tuple_delimiter}土墙{tuple_delimiter}韩父抽旱烟杆的“啪嗒”声透过土墙裂纹传出，说明他同样位于墙内侧生活空间中，其行为通过墙体间接呈现{tuple_delimiter}9)
+{record_delimiter}
+("relationship"{tuple_delimiter}二愣子{tuple_delimiter}土墙{tuple_delimiter}二愣子能听见墙内传来的父母声音，表明他位于土墙外侧或相邻房间，墙体构成其感知家庭氛围的媒介{tuple_delimiter}8)
+{record_delimiter}
+("relationship"{tuple_delimiter}二愣子{tuple_delimiter}韩母{tuple_delimiter}二愣子被动接收韩母的唠叨埋怨声，暗示二者为母子关系，且存在日常家庭张力或代际沟通情境{tuple_delimiter}7)
+{record_delimiter}
+("relationship"{tuple_delimiter}二愣子{tuple_delimiter}韩父{tuple_delimiter}二愣子能听见韩父抽烟声，表明父子共居一宅，虽无直接对话描写，但存在隐性家庭结构关联{tuple_delimiter}6)
+{record_delimiter}
+("relationship"{tuple_delimiter}裂纹{tuple_delimiter}土墙{tuple_delimiter}裂纹是土墙老化后形成的结构性缺陷，属于土墙的物理组成部分或衍生状态，具有因果与组成关系{tuple_delimiter}10)
+{record_delimiter}
+("relationship"{tuple_delimiter}韩母{tuple_delimiter}裂纹{tuple_delimiter}韩母的声音经由裂纹传出，裂纹是其言语声波传播的物理通道，二者构成声源与传导路径的关系{tuple_delimiter}8)
+{record_delimiter}
+("relationship"{tuple_delimiter}韩父{tuple_delimiter}裂纹{tuple_delimiter}韩父的抽烟声通过裂纹传播，裂纹作为声学媒介使他的日常行为可被外部感知，体现行为—介质依存关系{tuple_delimiter}8)
+{completion_delimiter}
+#############################
+
+
+
+-Real Data-
+######################
+text: {input_text}
+######################
+output:
